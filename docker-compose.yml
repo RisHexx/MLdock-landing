@@ -1,0 +1,6 @@
+services:
+  frontend:
+    image: rishex/mldock-fe:latest
+    ports:
+      - "3001:80"
+    restart: unless-stopped

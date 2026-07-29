@@ -11,7 +11,7 @@ export default function Documentation() {
       <div className="max-w-7xl mx-auto px-6">
         <SectionHeading
           title="Documentation"
-          subtitle="Documnetation is still being prepared."
+          subtitle="Documentation is still being prepared."
         />
 
         <AnimateIn delay={0.05}>

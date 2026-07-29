@@ -31,7 +31,7 @@ export default function Hero() {
               <ArrowRight className="w-4 h-4" />
             </a>
             <a
-              href="#documentation"
+              href="https://github.com/RisHexx/MLdock/blob/main/README.md"
               className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-gray-700 bg-white border border-border hover:border-gray-300 hover:bg-gray-50 rounded-lg transition-colors duration-200"
             >
               <BookOpen className="w-4 h-4" />
