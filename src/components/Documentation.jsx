@@ -1,9 +1,12 @@
 import AnimateIn from "./AnimateIn";
 import SectionHeading from "./SectionHeading";
 
-const INSTALL = `git clone https://github.com/RisHexx/MLdock.git
-cd MLdock
-docker compose up --build -d`;
+const INSTALL = `mkdir mldock && cd mldock
+curl -O https://raw.githubusercontent.com/RisHexx/MLdock/main/docker-compose.yml
+docker compose up -d`;
+
+const UPGRADE = `docker compose pull
+docker compose up -d`;
 
 const METADATA = `{
   "name": "car-price",
@@ -27,7 +30,7 @@ const CURL = `curl -X POST http://localhost:8000/predict/car-price \\
 
 const FORMATS = [
   ["sklearn", ".pkl, .joblib"],
-  ["pytorch", ".pt"],
+  ["pytorch", ".pt, .pth"],
   ["tensorflow", ".h5, .keras"],
   ["onnx", ".onnx"],
 ];
@@ -68,18 +71,42 @@ export default function Documentation() {
         <AnimateIn delay={0.05}>
           <div className="max-w-3xl mx-auto rounded-2xl border border-border bg-white shadow-sm p-6 sm:p-8 space-y-10">
             <Step n={1} title="Run MLDock">
-              Start the full stack (PostgreSQL, backend and dashboard) with
-              Docker Compose.
+              All you need is Docker with Compose. Nothing is built on your
+              machine: download the compose file and the prebuilt images are
+              pulled from GitHub Container Registry.
               <Code>{INSTALL}</Code>
               <p className="mt-3">
-                The dashboard opens at{" "}
+                On Windows PowerShell, use{" "}
+                <code className="font-mono text-gray-700">curl.exe -O</code>.
+                Open{" "}
                 <code className="font-mono text-gray-700">http://localhost</code>{" "}
-                and the API runs at{" "}
+                and create your admin account. The API runs at{" "}
                 <code className="font-mono text-gray-700">
                   http://localhost:8000
                 </code>
-                . On first launch, you&apos;ll be asked to create an admin
-                account.
+                . Models, API keys and logs are stored in Docker volumes, so
+                they survive restarts and upgrades.
+              </p>
+              <p className="mt-3">To upgrade to the latest version:</p>
+              <Code>{UPGRADE}</Code>
+              <p className="mt-3">
+                Port 80 already taken? Change{" "}
+                <code className="font-mono text-gray-700">"80:80"</code> under{" "}
+                <code className="font-mono text-gray-700">frontend</code> in{" "}
+                <code className="font-mono text-gray-700">
+                  docker-compose.yml
+                </code>{" "}
+                to <code className="font-mono text-gray-700">"8080:80"</code>.
+                To change the code, see{" "}
+                <a
+                  href="https://github.com/RisHexx/MLdock#build-from-source"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary hover:underline"
+                >
+                  Build from source
+                </a>
+                .
               </p>
             </Step>
 
